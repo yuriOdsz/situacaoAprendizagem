@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <title>Cadastro usuário</title>
+
+        <!-- Adicione os links para os arquivos CSS do Bootstrap 5 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    </head>
+    <body>
+
+        <!-- Barra de navegação -->
+        <nav th:fragment = "navbar" class="navbar navbar-expand-md navbar-dark .navbar.navbar-default.navbar-static-top bg-dark">      
+            <!-- Logo/marca principal da barra -->
+            <a class="navbar-brand mb-0 h1 ms-5 me-5" href="#">Senai</a>
+
+            <!-- Opções da barra -->
+            <div class="collapse navbar-collapse" id="navbarOpcoes">
+                <ul class="navbar-nav">
+                    <li class="nav-item active">
+                        <a class="nav-link" th:href="@{/home}">Home </a>
+                    </li>                        
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/listausuarios}">Usuários </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/listaatores}">Atores </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/listarfilme}">Filmes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/listarfilmeator}">Filmes&Atores</a>
+                    </li>
+                </ul>
+            </div>
+
+            <form class="d-flex ms-5 me-5" th:action="@{/login?logout}" th:method="get">
+                <button class="btn btn btn-outline-light my-2 my-sm-0 justify-content-end" type="submit">Logout</button>
+            </form>
+        </nav>   
+    </body>
+</html>
